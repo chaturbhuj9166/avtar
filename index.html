@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+  </head>
+  <style>
+    .container {
+      width: 600px;
+      min-height: 550px;
+      background-image: linear-gradient(135deg, #ffd3a5, #fd6585);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+      margin: auto;
+      flex-wrap: wrap;
+    }
+
+    p.pera {
+      font-size: 30px;
+      color: white;
+      background-image: linear-gradient(45deg, #e66465, #9198e5, #f69d3c);
+      border-radius: 50%;
+      padding: 15px;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: auto;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    p.pera:hover {
+      transform: scale(1.1);
+    }
+
+    .circle {
+      height: 100px;
+      width: 100px;
+      border-radius: 50%;
+      text-align: center;
+      margin: 15px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      position: relative;
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .circle i {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #fff;
+      color: #333;
+      border-radius: 50%;
+      padding: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: 0.2s ease;
+    }
+
+    .circle i:hover {
+      background: #f03e3e;
+      color: #fff;
+    }
+
+    .para2 {
+      font-size: 16px;
+      padding-bottom: 5px;
+      text-transform: capitalize;
+    }
+
+    .circle div {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      margin-top: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      animation: popIn 0.2s ease;
+    }
+
+    .circle div p {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .circle div button {
+      margin: 3px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .circle div button:first-of-type {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .circle div button:last-of-type {
+      background: #2ecc71;
+      color: white;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+  <body class="main">
+    <div class="container">
+      <p class="pera"><i class="fa-solid fa-plus"></i></p>
+    </div>
+    <script>
+      let mainDiv = document.querySelector(".container");
+      let pera = document.querySelector(".pera");
+
+      pera.addEventListener("click", () => {
+        let seccontainer = document.createElement("div");
+        let newinp = document.createElement("input");
+        let newbuttone = document.createElement("button");
+        let newbutttwo = document.createElement("button");
+
+        newbuttone.innerHTML = "conform";
+        newbutttwo.innerHTML = "Cancel";
+        newinp.type = "Search";
+
+        seccontainer.append(newinp);
+        seccontainer.append(newbuttone);
+        seccontainer.append(newbutttwo);
+        mainDiv.appendChild(seccontainer);
+
+        newbutttwo.addEventListener("click", () => {
+          seccontainer.style.display = "none";
+        });
+
+        newbuttone.addEventListener("click", (e) => {
+          e.preventDefault();
+
+          if (newinp.value.length > 0) {
+            newinp.value =
+              newinp.value[0].toUpperCase(),newinp.value.slice(1);
+          } else {
+            alert("please enter the Value");
+            return;
+          }
+
+          const colors = [
+            "red",
+            "green",
+            "brown",
+            "pink",
+            "blue",
+            "yellow",
+            "gray",
+          ];
+          const randomColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+          let circel = document.createElement("div");
+          circel.classList.add("circle");
+          circel.style.backgroundColor = randomColor;
+
+          let para2 = document.createElement("h5");
+          para2.classList.add("para2");
+          para2.textContent = newinp.value;
+
+          let icon = document.createElement("i");
+          icon.classList.add("fa-solid", "fa-xmark");
+          icon.style.cursor = "pointer";
+          icon.style.marginLeft = "10px";
+
+          icon.addEventListener("click", () => {
+            let parentDiv = document.createElement("div");
+
+            let para3 = document.createElement("p");
+            let yes = document.createElement("button");
+            let no = document.createElement("button");
+
+            para3.innerHTML = "Are you sure ?";
+            yes.innerHTML = "Yes";
+            no.innerHTML = "No";
+
+            parentDiv.appendChild(para3);
+            parentDiv.appendChild(yes);
+            parentDiv.appendChild(no);
+
+          
+            para2.style.display = "none";
+
+            circel.appendChild(parentDiv);
+
+            yes.addEventListener("click", () => {
+              circel.remove();
+            });
+
+            no.addEventListener("click", () => {
+              parentDiv.remove();
+              para2.style.display = "block"; 
+            });
+          });
+
+          circel.appendChild(para2);
+          circel.appendChild(icon);
+
+          mainDiv.appendChild(circel);
+          seccontainer.style.display = "none";
+        });
+      });
+    </script>
+  </body>
+</html>
